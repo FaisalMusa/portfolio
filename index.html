@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Faisal Saleh - Professional Frontend Web Developer & Medical Student. Business websites, landing pages, and responsive web experiences.">
+<meta name="keywords" content="Frontend Developer, Web Developer, Business Website, Landing Page, Portfolio">
+<meta property="og:title" content="Faisal Saleh Portfolio">
+<meta property="og:description" content="Professional Frontend Web Developer & Medical Student">
+<title>Faisal Saleh | Frontend Developer</title>
+<link rel="icon" href="favicon.ico">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent: #007bff;         /* primary modern blue */
+  --accent-light: #3399ff;   /* hover/light shade */
+  --accent-dark: #0056b3;    /* active/darker shade */
+  --transition: 0.3s;
+  --bg-light: #ffffff;
+  --bg-dark: #1a1a1a;
+  --text-light: #1a1a1a;
+  --text-dark: #ffffff;
+}
+
+[data-theme="light"] {--bg: var(--bg-light); --text: var(--text-light);}
+[data-theme="dark"] {--bg: var(--bg-dark); --text: var(--text-dark);}
+
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; transition: background-color var(--transition), color var(--transition);}
+body {background: var(--bg); color: var(--text); line-height:1.6;}
+a {text-decoration:none; color:inherit;}
+section {padding:4rem 2rem; max-width:1200px; margin:auto;}
+h1,h2,h3 {margin-bottom:1rem; font-weight:700;}
+
+/* Navbar */
+nav {
+  position:sticky; top:0; background: var(--bg); z-index:1000;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0.6rem 1.5rem; box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+nav .logo {font-weight:700; font-size:1.1rem;}
+nav ul {display:flex; gap:1rem; list-style:none;}
+nav ul li a {font-weight:500; cursor:pointer; transition:var(--transition);}
+nav ul li a:hover{color: var(--accent);}
+nav .theme-toggle {cursor:pointer; padding:0.3rem 0.6rem; border:1px solid var(--text); border-radius:4px; font-size:0.85rem; transition: var(--transition);}
+nav .theme-toggle:hover{opacity:0.8; border-color: var(--accent);}
+
+/* Intro/About */
+.intro {display:flex; flex-direction:column; align-items:center; text-align:center; gap:1rem; padding-top:2rem;}
+.intro img {border-radius:50%; width:150px; height:150px; object-fit:cover; box-shadow:0 4px 12px rgba(0,123,255,0.2);}
+.cta-buttons {margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;}
+.cta-buttons a {padding:0.6rem 1.4rem; background: var(--accent); color:#fff; border-radius:4px; font-weight:600; transition: var(--transition);}
+.cta-buttons a:hover{background: var(--accent-dark); opacity:0.85; transform: translateY(-2px);}
+
+/* Projects */
+.projects {display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:1.8rem; margin-top:2rem;}
+.project-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:0 6px 15px rgba(0,123,255,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {transform: translateY(-5px); box-shadow:0 10px 25px rgba(0,123,255,0.2);}
+.project-image {width:100%; height:180px; background-size:cover; background-position:center; transition: transform 0.3s;}
+.project-card:hover .project-image {transform: scale(1.05);}
+.project-overlay {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5); color:#fff;
+  display:flex; align-items:center; justify-content:center; gap:1rem;
+  opacity:0; transition: opacity 0.3s;
+}
+.project-card:hover .project-overlay {opacity:1;}
+.project-overlay a {
+  padding:0.5rem 1rem; background: var(--accent); color:#fff; border-radius:4px;
+  font-size:0.85rem; font-weight:600; transition: var(--transition);
+}
+.project-overlay a:hover {background: var(--accent-light); opacity:0.85; transform: translateY(-2px);}
+.project-card h3, .project-card p {padding:0.8rem 1rem;}
+
+/* Testimonials */
+.testimonials {display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:1.8rem; margin-top:2rem;}
+.testimonial {background: #f1f3f5; padding:1.5rem; border-radius:12px; box-shadow:0 6px 15px rgba(0,123,255,0.1); transition: var(--transition);}
+.testimonial:hover{transform: translateY(-3px); box-shadow:0 8px 20px rgba(0,123,255,0.15);}
+.testimonial p{font-style:italic; margin-bottom:0.5rem;}
+.testimonial h4{font-weight:600; font-size:0.95rem; color: var(--accent);}
+
+/* Contact */
+.contact a{display:block; margin-bottom:0.5rem; color: var(--accent); font-weight:500;}
+
+/* Footer */
+footer{padding:2rem; text-align:center; border-top:1px solid rgba(0,0,0,0.1); margin-top:2rem;}
+footer .socials{display:flex; justify-content:center; gap:1rem; margin-top:1rem;}
+footer .socials a{font-size:1.5rem; color: var(--text); transition:var(--transition);}
+footer .socials a:hover{color: var(--accent);}
+
+/* Media Queries */
+@media(max-width:768px){
+  nav ul{flex-direction:column; gap:0.8rem;}
+  nav {padding:0.5rem 1rem;}
+  .cta-buttons{flex-direction:column;}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Faisal Saleh</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="theme-toggle" id="theme-toggle">Dark Mode</div>
+</nav>
+
+<!-- About Section -->
+<section id="about">
+  <div class="intro">
+    <img src="user.jpg" alt="Faisal Saleh">
+    <h1>Faisal Saleh</h1>
+    <h3>Frontend Web Developer </h3>
+    <p>I specialize in building professional business websites, landing pages, and responsive web experiences. I am a frontend web developer and medical student capable of creating modern, functional, and professional websites.</p>
+    <div class="cta-buttons">
+      <a href="#contact">Hire Me</a>
+      <a href="#contact">Get Your Project Done</a>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <div class="project-image" style="background-image:url('project1.jpg');"></div>
+      <div class="project-overlay">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+      <h3>Business Website for Startup X</h3>
+      <p>A responsive website built for a tech startup with modern UI and smooth navigation.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-image" style="background-image:url('project2.jpg');"></div>
+      <div class="project-overlay">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+      <h3>Landing Page for Product Launch</h3>
+      <p>A high-converting landing page optimized for speed, user engagement, and lead capture.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-image" style="background-image:url('project3.jpg');"></div>
+      <div class="project-overlay">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+      <h3>Portfolio Site for Creative Agency</h3>
+      <p>Visually striking portfolio website showcasing client work with interactive elements.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-image" style="background-image:url('project4.jpg');"></div>
+      <div class="project-overlay">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+      <h3>E-commerce Storefront</h3>
+      <p>User-friendly online store with product pages, smooth navigation, and mobile optimization.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-image" style="background-image:url('project5.jpg');"></div>
+      <div class="project-overlay">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+      <h3>Skin Beauty Company Website</h3>
+      <p>Modern, responsive website for a skincare brand with elegant design and easy navigation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>"Faisal delivered exactly what we wanted, fast and professional."</p>
+      <h4>- Friday John, Startup Founder</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Highly recommend Faisal for responsive and modern web designs."</p>
+      <h4>- Muhammad Isa, Product Manager</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Creative, detail-oriented, and a pleasure to work with."</p>
+      <h4>- Michael , Agency CEO</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Our landing page conversion rates improved thanks to Faisal’s work."</p>
+      <h4>- Mariya Ibrahim, Marketing Lead</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Professional, skilled, and delivered on time."</p>
+      <h4>- David Wilson, E-commerce Owner</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:faisalsaleh550@gmail.com">faisalsaleh550@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/2349121988453" target="_blank">+2349121988453</a></p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Faisal Saleh | Frontend Web Developer</p>
+  <div class="socials">
+    <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+themeToggle.addEventListener('click', () => {
+  if(body.dataset.theme==='light'){
+    body.dataset.theme='dark';
+    themeToggle.textContent='Light Mode';
+  } else {
+    body.dataset.theme='light';
+    themeToggle.textContent='Dark Mode';
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('nav ul li a').forEach(link => {
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html></body>
+</html>ems:center; padding:1rem 2rem; box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+nav .logo {font-weight:700; font-size:1.2rem;}
+nav ul {display:flex; gap:1.5rem; list-style:none;}
+nav ul li a {font-weight:500; cursor:pointer; transition:var(--transition);}
+nav ul li a:hover{color: var(--accent);}
+nav .theme-toggle {cursor:pointer; padding:0.3rem 0.6rem; border:1px solid var(--text); border-radius:4px; font-size:0.9rem; transition: var(--transition);}
+nav .theme-toggle:hover{opacity:0.8;}
+
+/* Intro/About */
+.intro {display:flex; flex-direction:column; align-items:center; text-align:center; gap:1rem; padding-top:2rem;}
+.intro img {border-radius:50%; width:160px; height:160px; object-fit:cover; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.cta-buttons {margin-top:1rem; display:flex; gap:1rem;}
+.cta-buttons a {padding:0.7rem 1.5rem; background: var(--accent); color:#fff; border-radius:4px; font-weight:600; transition: var(--transition);}
+.cta-buttons a:hover{opacity:0.85; transform: translateY(-2px);}
+
+/* Projects */
+.projects {display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:2rem;}
+.project-card {background: linear-gradient(145deg, #fff, #f1f1f1); padding:1.5rem; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.1); transition: var(--transition);}
+.project-card:hover{transform: translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.project-card h3{margin-bottom:0.5rem;}
+.project-card p{font-size:0.9rem; margin-bottom:1rem;}
+.project-card .btns a{display:inline-block; margin-right:0.5rem; padding:0.4rem 0.8rem; background: var(--accent); color:#fff; border-radius:4px; font-size:0.85rem; transition: var(--transition);}
+.project-card .btns a:hover{opacity:0.85; transform: translateY(-2px);}
+
+/* Testimonials */
+.testimonials {display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:2rem;}
+.testimonial {background: linear-gradient(145deg,#fff,#f7f7f7); padding:1.5rem; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.1); transition: var(--transition);}
+.testimonial:hover{transform: translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.testimonial p{font-style:italic; margin-bottom:0.5rem;}
+.testimonial h4{font-weight:600; font-size:0.95rem; color: var(--accent);}
+
+/* Contact */
+.contact a{display:block; margin-bottom:0.5rem; color: var(--accent); font-weight:500;}
+
+/* Footer */
+footer{padding:2rem; text-align:center; border-top:1px solid rgba(0,0,0,0.1); margin-top:2rem;}
+footer .socials{display:flex; justify-content:center; gap:1rem; margin-top:1rem;}
+footer .socials a{font-size:1.3rem; transition:var(--transition);}
+footer .socials a:hover{color: var(--accent);}
+
+/* Media Queries */
+@media(max-width:768px){
+  nav ul{flex-direction:column; gap:1rem;}
+  .cta-buttons{flex-direction:column;}
+}
+
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Faisal Saleh</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="theme-toggle" id="theme-toggle">Dark Mode</div>
+</nav>
+
+<!-- About Section -->
+<section id="about">
+  <div class="intro">
+    <img src="profile-placeholder.jpg" alt="Faisal Saleh">
+    <h1>Faisal Saleh</h1>
+    <h3>Frontend Web Developer & Medical Student</h3>
+    <p>I specialize in building professional business websites, landing pages, and responsive web experiences. I focus on clean, minimalist designs that work seamlessly across all devices while maintaining high functionality.</p>
+    <div class="cta-buttons">
+      <a href="#contact">Hire Me</a>
+      <a href="#contact">Get Your Project Done</a>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Business Website for Startup X</h3>
+      <p>A clean, responsive website built for a tech startup, featuring modern UI and smooth navigation.</p>
+      <div class="btns">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Landing Page for Product Launch</h3>
+      <p>A high-converting landing page optimized for speed, user engagement, and lead capture.</p>
+      <div class="btns">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Portfolio Site for Creative Agency</h3>
+      <p>Visually striking portfolio website showcasing client work with interactive elements.</p>
+      <div class="btns">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>E-commerce Storefront</h3>
+      <p>User-friendly online store with product pages, smooth navigation, and mobile optimization.</p>
+      <div class="btns">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Skin Beauty Company Website</h3>
+      <p>Modern, responsive website for a skincare brand with elegant design and easy navigation.</p>
+      <div class="btns">
+        <a href="#">View Live</a>
+        <a href="#">Source Code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>"Faisal delivered exactly what we wanted, fast and professional."</p>
+      <h4>- Robert John, Startup Founder</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Highly recommend Faisal for responsive and modern web designs."</p>
+      <h4>- Muhammad Isa, Product Manager</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Creative, detail-oriented, and a pleasure to work with."</p>
+      <h4>- Michael Joseph, Agency CEO</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Our landing page conversion rates improved thanks to Faisal’s work."</p>
+      <h4>- Mariya Ibrahim, Marketing Lead</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Professional, skilled, and delivered on time."</p>
+      <h4>- David Wilson, E-commerce Owner</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:faisalsaleh550@gmail.com">faisalsaleh550@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/2349121988453" target="_blank">+2349121988453</a></p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Faisal Saleh | Frontend Web Developer</p>
+  <div class="socials">
+    <a href="#" aria-label="LinkedIn">🔗</a>
+    <a href="#" aria-label="GitHub">💻</a>
+    <a href="#" aria-label="Twitter">🐦</a>
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Facebook">📘</a>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+themeToggle.addEventListener('click', () => {
+  if(body.dataset.theme==='light'){
+    body.dataset.theme='dark';
+    themeToggle.textContent='Light Mode';
+  } else {
+    body.dataset.theme='light';
+    themeToggle.textContent='Dark Mode';
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('nav ul li a').forEach(link => {
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>tml>
